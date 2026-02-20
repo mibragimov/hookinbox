@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HookInbox</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>HookInbox</h1>
+      <p class="muted">A tiny, self-hosted webhook inbox for inspecting HTTP requests.</p>
+
+      <div class="card">
+        <p>Create a new inbox to get a unique endpoint URL.</p>
+        <form method="post" action="/inboxes">
+          <button type="submit">Create inbox</button>
+        </form>
+      </div>
+
+      <footer class="muted">Built as a portfolio-grade MVP: FastAPI + SQLite + SSE.</footer>
+    </main>
+  </body>
+</html>
