@@ -6,6 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from .db import init_db
+from .health import router as health_router
 from .routes import router
 
 APP_NAME = "HookInbox"
@@ -25,4 +26,5 @@ async def _startup() -> None:
 
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.include_router(health_router)
 app.include_router(router)
