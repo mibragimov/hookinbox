@@ -10,8 +10,8 @@ from sse_starlette.sse import EventSourceResponse
 
 from .db import create_inbox, delete_inbox, get_request, inbox_exists, insert_request, list_requests
 from .events import bus
-from .main import templates
 from .utils import make_replay_curl, pick_content_type, pretty_json
+from .views import templates
 
 router = APIRouter()
 
@@ -91,8 +91,9 @@ async def inbox_page(inbox_id: str, request: Request):
     )
 
 
+@router.api_route("/hook/{inbox_id}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"])
 @router.api_route("/hook/{inbox_id}/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"])
-async def capture_any(inbox_id: str, path: str, request: Request) -> dict[str, Any]:
+async def capture_any(inbox_id: str, request: Request, path: str = "") -> dict[str, Any]:
     if not await inbox_exists(inbox_id):
         raise HTTPException(status_code=404, detail="Inbox not found")
 
