@@ -20,6 +20,19 @@ class Inbox:
     created_at: str
 
 
+@dataclass(frozen=True)
+class CapturedRequest:
+    id: str
+    inbox_id: str
+    method: str
+    path: str
+    query: str
+    headers_json: str
+    body_text: str | None
+    body_size: int | None
+    created_at: str
+
+
 async def init_db(db_path: str = DEFAULT_DB_PATH) -> None:
     async with aiosqlite.connect(db_path) as db:
         await db.execute(
@@ -89,3 +102,48 @@ async def insert_request(
         )
         await db.commit()
     return req_id
+
+
+async def list_requests(inbox_id: str, limit: int = 50, db_path: str = DEFAULT_DB_PATH) -> list[CapturedRequest]:
+    async with aiosqlite.connect(db_path) as db:
+        db.row_factory = aiosqlite.Row
+        async with db.execute(
+            """
+            SELECT id, inbox_id, method, path, query, headers_json,
+                   body_text, CASE WHEN body IS NULL THEN NULL ELSE length(body) END AS body_size,
+                   created_at
+            FROM requests
+            WHERE inbox_id = ?
+            ORDER BY created_at DESC
+            LIMIT ?
+            """,
+            (inbox_id, limit),
+        ) as cur:
+            rows = await cur.fetchall()
+            return [CapturedRequest(**dict(r)) for r in rows]
+
+
+async def get_request(inbox_id: str, req_id: str, db_path: str = DEFAULT_DB_PATH) -> CapturedRequest | None:
+    async with aiosqlite.connect(db_path) as db:
+        db.row_factory = aiosqlite.Row
+        async with db.execute(
+            """
+            SELECT id, inbox_id, method, path, query, headers_json,
+                   body_text, CASE WHEN body IS NULL THEN NULL ELSE length(body) END AS body_size,
+                   created_at
+            FROM requests
+            WHERE inbox_id = ? AND id = ?
+            """,
+            (inbox_id, req_id),
+        ) as cur:
+            row = await cur.fetchone()
+            if row is None:
+                return None
+            return CapturedRequest(**dict(row))
+
+
+async def delete_inbox(inbox_id: str, db_path: str = DEFAULT_DB_PATH) -> None:
+    async with aiosqlite.connect(db_path) as db:
+        await db.execute("DELETE FROM requests WHERE inbox_id = ?", (inbox_id,))
+        await db.execute("DELETE FROM inboxes WHERE id = ?", (inbox_id,))
+        await db.commit()

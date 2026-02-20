@@ -1,0 +1,25 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th>Time (UTC)</th>
+      <th>Method</th>
+      <th>Path</th>
+      <th>Query</th>
+      <th>Body</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% if requests|length == 0 %}
+      <tr><td colspan="5" class="muted">No requests captured yet.</td></tr>
+    {% endif %}
+    {% for r in requests %}
+      <tr>
+        <td><a class="link" href="/i/{{ inbox_id }}/r/{{ r.id }}">{{ r.created_at }}</a></td>
+        <td><span class="pill">{{ r.method }}</span></td>
+        <td><code>{{ r.path }}</code></td>
+        <td class="muted">{{ r.query }}</td>
+        <td class="muted">{% if r.body_size %}{{ r.body_size }} bytes{% else %}—{% endif %}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

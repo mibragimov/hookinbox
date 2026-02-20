@@ -29,8 +29,15 @@
       </div>
 
       <div class="card">
-        <h2>Captured requests</h2>
-        <p class="muted">This MVP stores requests, but the list view will be added next.</p>
+        <div class="row">
+          <h2 style="margin:0">Captured requests</h2>
+          <div style="margin-left:auto">
+            <form method="post" action="/i/{{ inbox_id }}/delete" onsubmit="return confirm('Delete inbox and all captured requests?')">
+              <button type="submit" class="danger">Delete inbox</button>
+            </form>
+          </div>
+        </div>
+        {% include "_requests_table.html" %}
       </div>
     </main>
   </body>

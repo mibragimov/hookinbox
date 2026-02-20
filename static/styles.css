@@ -11,6 +11,10 @@ pre{background:#071022;border:1px solid var(--border);padding:12px;border-radius
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px}
 button{background:var(--accent);color:#071022;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
 button:hover{filter:brightness(1.05)}
+button.danger{background:#ff6b6b;color:#210808}
+.table{width:100%;border-collapse:collapse;margin-top:12px}
+.table th,.table td{border-bottom:1px solid var(--border);padding:10px;vertical-align:top;text-align:left;font-size:14px}
+.pill{display:inline-block;padding:2px 8px;border:1px solid var(--border);border-radius:999px;background:#071022}
 .link{color:var(--accent);text-decoration:none}
 .link:hover{text-decoration:underline}
 footer{margin-top:32px;font-size:14px}

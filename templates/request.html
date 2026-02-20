@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HookInbox — Request {{ req.id }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <div class="row">
+        <div>
+          <h1>Request</h1>
+          <p class="muted">Inbox: <a class="link" href="/i/{{ inbox_id }}"><code>{{ inbox_id }}</code></a></p>
+        </div>
+        <div style="margin-left:auto">
+          <a class="link" href="/i/{{ inbox_id }}">← Back</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="gap:10px;flex-wrap:wrap">
+          <span class="pill">{{ req.method }}</span>
+          <code>{{ req.path }}</code>
+          {% if req.query %}<span class="muted">?{{ req.query }}</span>{% endif %}
+          <span class="muted" style="margin-left:auto">{{ req.created_at }}</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Headers</h2>
+        <pre><code>{{ headers_pretty }}</code></pre>
+      </div>
+
+      <div class="card">
+        <h2>Body (text)</h2>
+        {% if req.body_text %}
+          <pre><code>{{ req.body_text }}</code></pre>
+        {% else %}
+          <p class="muted">No UTF-8 body captured (binary or empty).</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Replay</h2>
+        <p class="muted">Quick curl to re-send the request (headers trimmed to essentials):</p>
+        <pre><code>{{ replay_curl }}</code></pre>
+      </div>
+    </main>
+  </body>
+</html>
