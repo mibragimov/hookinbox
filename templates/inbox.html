@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HookInbox — {{ inbox_id }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <div class="row">
+        <div>
+          <h1>Inbox</h1>
+          <p class="muted">ID: <code>{{ inbox_id }}</code></p>
+        </div>
+        <div style="margin-left:auto">
+          <a class="link" href="/">← New inbox</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Endpoint</h2>
+        <p>Send any webhook here:</p>
+        <pre><code>{{ inbox_url }}</code></pre>
+        <p class="muted">Example:</p>
+        <pre><code>curl -X POST '{{ inbox_url }}' \
+  -H 'content-type: application/json' \
+  -d '{"hello":"world"}'</code></pre>
+      </div>
+
+      <div class="card">
+        <h2>Captured requests</h2>
+        <p class="muted">This MVP stores requests, but the list view will be added next.</p>
+      </div>
+    </main>
+  </body>
+</html>
