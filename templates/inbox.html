@@ -7,6 +7,22 @@
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
+    <script>
+      (function(){
+        const eventsUrl = {{ events_url|tojson }};
+        const inboxId = {{ inbox_id|tojson }};
+        const src = new EventSource(eventsUrl);
+        src.addEventListener('request', async () => {
+          // Re-render the table partial.
+          const res = await fetch(`/i/${inboxId}/_table`, { headers: { 'accept': 'text/html' }});
+          if (res.ok) {
+            const html = await res.text();
+            const target = document.querySelector('#requests-table');
+            if (target) target.innerHTML = html;
+          }
+        });
+      })();
+    </script>
     <main class="container">
       <div class="row">
         <div>
@@ -37,7 +53,9 @@
             </form>
           </div>
         </div>
-        {% include "_requests_table.html" %}
+        <div id="requests-table">
+          {% include "_requests_table.html" %}
+        </div>
       </div>
     </main>
   </body>
